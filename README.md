@@ -1,36 +1,172 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Examples Project
 
-## Getting Started
+This project is a learning app for **Next.js 16 App Router**. It is built to teach the main concepts with small working examples inside one project.
 
-First, run the development server:
+## Run The Project
+
+Start the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Useful commands:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+If PowerShell blocks `npm`, use:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm.cmd run dev
+npm.cmd run lint
+npm.cmd run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How To Learn This Project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Follow this order:
 
-## Deploy on Vercel
+1. Open `/`
+2. Open `/examples`
+3. Open `/examples/guide`
+4. Open `/examples/blog`
+5. Open `/examples/blog/next-16-routing`
+6. Open `/examples/search?sort=asc`
+7. Open `/examples/client`
+8. Open `/examples/images`
+9. Open `/api/examples`
+10. Try a missing route like `/examples/blog/not-real-post`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+For every route, open the matching source file and compare the code with what you see in the browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```text
+src/
+  app/
+    layout.tsx
+    page.tsx
+    not-found.tsx
+    globals.css
+    examples/
+      layout.tsx
+      page.tsx
+      guide/page.tsx
+      _lib/example-data.ts
+      blog/
+        layout.tsx
+        page.tsx
+        [slug]/
+          page.tsx
+          loading.tsx
+      search/page.tsx
+      client/page.tsx
+      images/page.tsx
+    api/
+      examples/route.ts
+  components/
+    examples/
+      counter-card.tsx
+      sort-controls.tsx
+    ui/
+      button.tsx
+```
+
+## What Each Part Teaches
+
+### Root Files
+
+- `src/app/layout.tsx`
+  Root layout for the whole app.
+- `src/app/page.tsx`
+  Homepage that links all examples together.
+- `src/app/not-found.tsx`
+  Custom 404 page.
+- `src/app/globals.css`
+  Global styles.
+
+### Shared Examples Section
+
+- `src/app/examples/layout.tsx`
+  Shared nested layout for `/examples/*`.
+- `src/app/examples/page.tsx`
+  Examples index page.
+- `src/app/examples/guide/page.tsx`
+  In-app study guide.
+- `src/app/examples/_lib/example-data.ts`
+  Shared example data stored in a private folder.
+
+### Blog Example
+
+- `src/app/examples/blog/layout.tsx`
+  Nested layout inside the examples section.
+- `src/app/examples/blog/page.tsx`
+  Blog list page.
+- `src/app/examples/blog/[slug]/page.tsx`
+  Dynamic route using `[slug]`, `params`, `generateStaticParams()`, and `notFound()`.
+- `src/app/examples/blog/[slug]/loading.tsx`
+  Route loading UI.
+
+### Search Params Example
+
+- `src/app/examples/search/page.tsx`
+  Reads `searchParams` on the server.
+- `src/components/examples/sort-controls.tsx`
+  Updates URL state on the client with `useSearchParams()` and `window.history.pushState()`.
+
+### Client Component Example
+
+- `src/app/examples/client/page.tsx`
+  Server page that imports a client component.
+- `src/components/examples/counter-card.tsx`
+  Client component with `use client` and `useState`.
+
+### Images Example
+
+- `src/app/examples/images/page.tsx`
+  Uses `next/image` with a local image from `public/`.
+
+### API Example
+
+- `src/app/api/examples/route.ts`
+  Route handler that returns JSON.
+
+## Main Next.js Concepts Used
+
+- App Router
+- Layouts
+- Pages
+- Dynamic routes
+- Loading UI
+- `notFound()`
+- Server Components
+- Client Components
+- Search params
+- Route handlers
+- Image optimization
+
+## Best Practice To Study
+
+1. Run the app.
+2. Open one route.
+3. Open the related file.
+4. Change some text or styles.
+5. Refresh and observe what changed.
+6. Add one extra example yourself.
+
+## Good Next Features To Add
+
+- `error.tsx`
+- metadata example
+- forms example
+- server actions example
+- fetch example from a real API
+
+## Note
+
+This project was written against the bundled local docs in `node_modules/next/dist/docs/` because this Next.js version may differ from older tutorials.
